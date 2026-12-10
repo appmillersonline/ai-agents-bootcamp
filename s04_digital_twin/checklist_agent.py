@@ -6,7 +6,7 @@ from openai import OpenAI
 from rich.console import Console
 
 load_dotenv()
-client = OpenAI()
+client = OpenAI()  # only a Claude key, or none? see "One key, or none" in README.md
 console = Console()
 steps, done = [], []
 

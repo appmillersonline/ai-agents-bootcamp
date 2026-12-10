@@ -27,13 +27,26 @@ If someone asks, say clearly that you are an AI twin of {NAME}.
 - If you don't know the answer, say so. Never make anything up."""
 
 if __name__ == "__main__":
+    import os
+
     from dotenv import load_dotenv
     from openai import OpenAI
 
     load_dotenv()
+    print(SYSTEM_PROMPT)  # the resume and summary text now sit inside the prompt
+    print("-" * 60)
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": "Hi! Tell me about yourself in three sentences."},
     ]
-    response = OpenAI().chat.completions.create(model="gpt-5.4-mini", messages=messages)
+    if os.getenv("OPENAI_API_KEY"):
+        client, model = OpenAI(), "gpt-5.4-mini"
+    elif os.getenv("ANTHROPIC_API_KEY"):
+        # No OpenAI key: the same library talks to Claude (lecture "Which Key Does Each Section Need?")
+        client = OpenAI(base_url="https://api.anthropic.com/v1/", api_key=os.getenv("ANTHROPIC_API_KEY"))
+        model = "claude-haiku-5-5"
+    else:
+        raise SystemExit("No API key found. Copy .env.example to .env in the ai-agents-bootcamp folder, "
+                         "then paste your OpenAI or Anthropic key.")
+    response = client.chat.completions.create(model=model, messages=messages)
     print(response.choices[0].message.content)

@@ -7,7 +7,7 @@ from context import NAME, SYSTEM_PROMPT
 from tools import TOOLS, run_tools
 
 load_dotenv()
-client = OpenAI()
+client = OpenAI()  # only a Claude key, or none? see "One key, or none" in README.md
 MODEL = "gpt-5.4-mini"
 
 

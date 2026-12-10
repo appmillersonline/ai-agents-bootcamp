@@ -9,7 +9,7 @@ from openai import OpenAI
 from context import SYSTEM_PROMPT
 
 load_dotenv()
-client = OpenAI()
+client = OpenAI()  # only a Claude key, or none? see "One key, or none" in README.md
 
 
 def notify(text):

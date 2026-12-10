@@ -1,4 +1,4 @@
-"""Read the resume PDF and the summary, and build the system prompt for the digital twin."""
+"""Builds SYSTEM_PROMPT for app.py. Running this file alone only prints the prompt: start app.py to chat with the twin."""
 from pathlib import Path
 
 from pypdf import PdfReader
@@ -28,3 +28,7 @@ If someone asks, say clearly that you are an AI twin of {NAME}.
 - If a visitor wants to get in touch, ask for their email, then use record_contact.
 - If a visitor asks about you and the answer isn't above, always use record_unknown_question.
 - Keep answers short, and use simple Markdown (bold, lists) when it helps."""
+
+
+if __name__ == "__main__":
+    print(SYSTEM_PROMPT)
