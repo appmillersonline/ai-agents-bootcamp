@@ -17,7 +17,9 @@ The code for every lecture, section by section.
 
 ## One key, or none
 
-Many projects use the OpenAI library. You don't need an OpenAI key for them: the same library can talk to Claude, or to a free model on your own computer. Change the client line and the model name:
+Sections 4 and 5 do this for you: if `OPENAI_API_KEY` in `.env` is empty, they use your Claude key automatically, with no changes needed.
+
+Many other projects use the OpenAI library too. You don't need an OpenAI key for them: the same library can talk to Claude, or to a free model on your own computer. Change the client line and the model name:
 
 ```python
 import os

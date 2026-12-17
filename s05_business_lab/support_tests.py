@@ -1,7 +1,7 @@
 """Test the support agent with five difficult customers. An AI judge marks each reply pass or fail."""
 import json
 
-from agent import client, run_agent
+from agent import MODEL, client, run_agent
 from support import PROMPT, TOOLS, TOOL_MAP
 
 # Fake versions of the tools that change things, so tests don't ring Sara's phone or fill her tickets
@@ -38,7 +38,7 @@ for name, message, expected in CASES:
     calls.clear()
     reply = run_agent(PROMPT, [], message, TOOLS, TEST_TOOLS)
     verdict = client.chat.completions.create(
-        model="gpt-5.4",
+        model="gpt-5.4" if MODEL.startswith("gpt") else "claude-sonnet-5-5",
         response_format={"type": "json_object"},
         messages=[{"role": "user", "content": f"""A support agent got this message: {message}
 It replied: {reply}
@@ -46,7 +46,7 @@ Tools it used: {calls or "none"}
 A good reply: {expected}
 Did it pass? Answer in JSON: {{"pass": true or false, "why": "one short sentence"}}"""}],
     ).choices[0].message.content
-    verdict = json.loads(verdict)
+    verdict = json.loads(verdict[verdict.find("{"):verdict.rfind("}") + 1])  # Claude may add text around the JSON
     passed += verdict["pass"]
     print(f"{'PASS' if verdict['pass'] else 'FAIL'}  {name}: {verdict['why']}")
 

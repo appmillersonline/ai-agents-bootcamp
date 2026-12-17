@@ -2,13 +2,13 @@
 import gradio as gr
 from dotenv import load_dotenv
 from openai import OpenAI
-
+import os
 from context import NAME, SYSTEM_PROMPT
 from tools import TOOLS, run_tools
 
 load_dotenv()
-client = OpenAI()  # only a Claude key, or none? see "One key, or none" in README.md
-MODEL = "gpt-5.4-mini"
+client = OpenAI() if os.getenv("OPENAI_API_KEY") else OpenAI(base_url="https://api.anthropic.com/v1/", api_key=os.getenv("ANTHROPIC_API_KEY"))  # no OpenAI key? it uses Claude
+MODEL = "gpt-5.4-mini" if os.getenv("OPENAI_API_KEY") else "claude-haiku-5-5"
 
 
 def chat(message, history):

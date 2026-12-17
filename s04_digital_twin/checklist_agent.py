@@ -1,12 +1,12 @@
 """A visible agent loop: the model plans a checklist, then ticks off each step, like Claude Code does."""
 import json
-
+import os
 from dotenv import load_dotenv
 from openai import OpenAI
 from rich.console import Console
 
 load_dotenv()
-client = OpenAI()  # only a Claude key, or none? see "One key, or none" in README.md
+client = OpenAI() if os.getenv("OPENAI_API_KEY") else OpenAI(base_url="https://api.anthropic.com/v1/", api_key=os.getenv("ANTHROPIC_API_KEY"))  # no OpenAI key? it uses Claude
 console = Console()
 steps, done = [], []
 
@@ -43,7 +43,7 @@ messages = [
                                 "What new price keeps the daily profit the same if they sell 10% fewer croissants? Each costs 1.10 euros to make today."},
 ]
 while True:
-    response = client.chat.completions.create(model="gpt-5.4-mini", messages=messages, tools=TOOLS)
+    response = client.chat.completions.create(model="gpt-5.4-mini" if os.getenv("OPENAI_API_KEY") else "claude-haiku-5-5", messages=messages, tools=TOOLS)
     reply = response.choices[0].message
     if not reply.tool_calls:
         break

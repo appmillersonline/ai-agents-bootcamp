@@ -9,8 +9,8 @@ from openai import OpenAI
 from context import SYSTEM_PROMPT
 
 load_dotenv()
-client = OpenAI()  # only a Claude key, or none? see "One key, or none" in README.md
-
+client = OpenAI() if os.getenv("OPENAI_API_KEY") else OpenAI(base_url="https://api.anthropic.com/v1/", api_key=os.getenv("ANTHROPIC_API_KEY"))  # no OpenAI key? it uses Claude
+MODEL = "gpt-5.4-mini" if os.getenv("OPENAI_API_KEY") else "claude-haiku-5-5"
 
 def notify(text):
     """Send a push notification to your phone with ntfy (free, no account needed)."""
@@ -43,7 +43,7 @@ messages = [
     {"role": "system", "content": SYSTEM_PROMPT},
     {"role": "user", "content": "Loved your work! I'm Tom, tom@example.com. Let's talk about a project."},
 ]
-response = client.chat.completions.create(model="gpt-5.4-mini", messages=messages, tools=[record_contact_json])
+response = client.chat.completions.create(model=MODEL, messages=messages, tools=[record_contact_json])
 message = response.choices[0].message
 
 # The model can't send anything itself: it only asks. Our code decides and runs the tool.
